@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sinal Fantasma — Bunker 44 (Criptografia Assimétrica Manual)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========================================================= -->
+  <!-- CINEMÁTICA DE ABERTURA (VÍDEOS + NARRAÇÃO)                -->
+  <!-- ========================================================= -->
+  <div id="cinematica-intro" class="cinematica-overlay">
+    <div id="intro-inicio" class="cinematica-inicio-box pixel-box">
+      <span class="faixa-classificacao">TRANSMISSÃO INTERCEPTADA • NOVEMBRO DE 1944 • BUNKER 44</span>
+      <h2 class="cinematica-titulo">SINAL FANTASMA</h2>
+      <p class="cinematica-desc">
+        Ative o áudio do seu dispositivo para receber o briefing narrado da estação de inteligência.
+      </p>
+      <div class="cinematica-acoes-iniciais">
+        <button id="btn-iniciar-intro" type="button" class="btn-pixel btn-ouro btn-grande">
+          &#9654; RECEBER TRANSMISSÃO
+        </button>
+        <button id="btn-pular-direto" type="button" class="btn-pixel btn-secundario btn-compacto">
+          PULAR CINEMÁTICA &rarr;
+        </button>
+      </div>
+    </div>
+
+    <div id="palco-intro" class="palco-cinematica oculto">
+      <video
+        id="video-cena-intro"
+        src="assets/video-intro-1.mp4"
+        class="img-cinematica-fundo"
+        muted
+        playsinline
+        loop
+        preload="auto"
+      ></video>
+      <img
+        id="img-cena-bunker-fallback"
+        src="assets/cenario-bunker.png"
+        alt="Interior do Bunker 44 em pixel art"
+        class="img-cinematica-fundo sprite-pixel oculto"
+      />
+      <div class="vinheta-cinematica"></div>
+
+      <div class="caixa-legenda-cinematica">
+        <p id="texto-legenda-intro">Novembro de 1944, 3 da madrugada no Bunker 44.</p>
+      </div>
+
+      <button id="btn-pular-intro" type="button" class="btn-pixel btn-secundario btn-compacto btn-pular-canto">
+        PULAR [ESC] &#9197;
+      </button>
+    </div>
+
+    <audio id="audio-intro" src="assets/narracao-intro.mp3" preload="auto"></audio>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- CINEMÁTICA DE BLECAUTE (TRANSIÇÃO RODADA 3 -> RODADA 4)   -->
+  <!-- ========================================================= -->
+  <div id="cinematica-apagao" class="cinematica-overlay oculto">
+    <div id="flash-pico-energia" class="flash-pico-energia"></div>
+    <div class="palco-cinematica palco-apagao">
+      <video
+        id="video-cena-apagao"
+        src="assets/video-apagao.mp4"
+        class="img-cinematica-fundo"
+        muted
+        playsinline
+        loop
+        preload="auto"
+      ></video>
+      <img
+        id="img-bunker-apagao-fallback"
+        src="assets/cenario-bunker.png"
+        alt="Bunker 44 em luz de emergência vermelha após queda de energia"
+        class="img-cinematica-fundo img-bunker-apagao sprite-pixel oculto"
+      />
+      <div class="vinheta-emergencia"></div>
+
+      <div class="badge-alerta-apagao">
+        &#9889; ALERTA CRÍTICO • SOBRECARGA ELÉTRICA NO SETOR
+      </div>
+
+      <div class="caixa-legenda-cinematica legenda-apagao-box">
+        <p id="texto-legenda-apagao">04h42 da madrugada. Uma explosão atinge a rede elétrica externa do setor.</p>
+      </div>
+
+      <button id="btn-pular-apagao" type="button" class="btn-pixel btn-vermelho btn-compacto btn-pular-canto">
+        CONTINUAR NO ESCURO &rarr;
+      </button>
+    </div>
+    <audio id="audio-apagao" src="assets/narracao-apagao.mp3" preload="auto"></audio>
+  </div>
+
+  <div class="palco-app">
+
+    <!-- ========================================================= -->
+    <!-- TELA 1: INTRODUÇÃO, PERSONAGEM E CONTEXTO HISTÓRICO       -->
+    <!-- ========================================================= -->
+    <section id="tela-intro" class="tela-central pixel-box">
+      <div class="barra-topo-interna">
+        <span class="faixa-classificacao faixa-inline">ARQUIVO ULTRASECRETO • NOVEMBRO DE 1944 • BUNKER 44</span>
+        <div class="controles-musica">
+          <button id="btn-rever-cinematica" type="button" class="btn-pixel btn-azul btn-compacto">&#9654; VER CINEMÁTICA</button>
+          <button type="button" class="btn-pixel btn-secundario btn-compacto btn-musica-toggle">♪ SOM: ON</button>
+        </div>
+      </div>
+
+      <h1 class="logo-principal">SINAL FANTASMA</h1>
+      <p class="subtitulo-logo">ESTAÇÃO DE INTELIGÊNCIA E CRIPTOGRAFIA ASSIMÉTRICA MANUAL</p>
+
+      <div class="moldura-cenario-intro">
+        <img
+          src="assets/cenario-bunker.png"
+          alt="Interior em pixel art do Bunker 44 com mesa de madeira, rádio militar, mapa e papéis"
+          class="img-cenario sprite-pixel"
+        />
+      </div>
+
+      <div class="dossie-personagem">
+        <div class="moldura-retrato">
+          <img
+            src="assets/operador-retrato.png"
+            onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='assets/operador-retrato.jpg';}"
+            alt="Retrato em pixel art do Cabo-Criptógrafo Arthur Vance"
+            class="img-retrato sprite-pixel"
+          />
+          <span class="legenda-retrato">ID #44-OXF</span>
+        </div>
+
+        <div class="dados-personagem">
+          <div class="cabecalho-dossie">
+            <span class="tag-patente">OPERADOR DESIGNADO</span>
+            <h2>CABO ARTHUR BARROS SAWADA "CORUJA" VANCE (26 ANOS)</h2>
+          </div>
+          <p class="bio-personagem">
+            Ex-professor assistente de Teoria dos Números em Oxford, Arthur foi recrutado pela Inteligência Aliada
+            em 1943 após decifrar uma frequência naval usando apenas lápis e aritmética modular. Depois que um
+            bombardeio destruiu a central de Dover, ele foi destacado sozinho para o turno da madrugada no subterrâneo
+            do <strong>Bunker 44</strong> — onde apenas a matemática das chaves públicas separa os comboios aliados
+            das emboscadas inimigas.
+          </p>
+        </div>
+      </div>
+
+      <div class="caixa-historia">
+        <p>
+          <strong>Europa, Novembro de 1944.</strong> Sua missão no <strong>Bunker 44</strong> exige
+          <strong>cálculo manual de RSA</strong>: converta as letras usando a tabela
+          (<strong>A = 2 até Z = 27</strong>), calcule cada bloco com a <strong>Chave Pública</strong> do
+          <strong>Posto Alfa (Londres)</strong> ou do <strong>Posto Bravo (Normandia)</strong> e decifre
+          os sinais recebidos para identificar mensagens <strong>aliadas</strong> ou <strong>interceptações inimigas</strong>.
+        </p>
+        <div class="alerta-intro">
+          <strong>Regras do Comando (4 Rodadas):</strong>
+          Enviar uma mensagem com chave ou cálculo errado, reportar uma mensagem aliada por engano ou deixar passar
+          uma transmissão inimiga compromete a operação e encerra o turno.
+        </div>
+      </div>
+
+      <div class="rodape-central">
+        <button id="btn-intro-continuar" class="btn-pixel btn-ouro btn-grande">
+          CONTINUAR &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TELA 2: TUTORIAL INTERATIVO PASSO A PASSO                 -->
+    <!-- ========================================================= -->
+    <section id="tela-tutorial" class="tela-central pixel-box oculto">
+      <div class="barra-topo-interna">
+        <button id="btn-tut-voltar-inicio" class="btn-pixel btn-secundario btn-compacto">
+          &larr; VOLTAR AO INÍCIO
+        </button>
+        <span class="faixa-classificacao faixa-inline">TREINAMENTO PRÁTICO • APRENDA EXECUTANDO</span>
+        <div class="controles-musica">
+          <button type="button" class="btn-pixel btn-secundario btn-compacto btn-musica-toggle">♪ SOM: ON</button>
+        </div>
+      </div>
+
+      <h2 class="titulo-tutorial">TREINAMENTO DE CAMPO: EXECUTE O PROCESSO RSA</h2>
+      <p class="intro-tutorial">
+        Antes de assumir o rádio, você precisa completar os dois exercícios práticos abaixo. Use a
+        <strong>Tabela Alfabética (A = 2 até Z = 27)</strong> e a <strong>Calculadora Modular de Treino</strong>
+        para preencher cada etapa e aprender o fluxo completo na prática.
+      </p>
+
+      <!-- FERRAMENTAS DE APOIO DO TREINAMENTO -->
+      <div class="treino-tools-grid">
+        <div class="treino-tool-box">
+          <div class="treino-tool-titulo">1. TABELA DE REFERÊNCIA (A = 2 .. Z = 27)</div>
+          <div id="tut-grade-alfabeto" class="grade-alfabeto grade-alfabeto-treino"></div>
+        </div>
+
+        <div class="treino-tool-box">
+          <div class="treino-tool-titulo">2. CALCULADORA MODULAR DE TREINO (Base<sup>e</sup> mod n)</div>
+          <p class="treino-tool-sub">Teste suas contas aqui antes de preencher os campos abaixo:</p>
+          <div class="calc-inputs">
+            <div class="calc-campo">
+              <label for="tut-calc-base">Base</label>
+              <input id="tut-calc-base" type="number" min="0" max="999" class="input-pixel input-calc" placeholder="M/C" />
+            </div>
+            <div class="calc-campo">
+              <label for="tut-calc-exp">Exp (e)</label>
+              <input id="tut-calc-exp" type="number" min="1" max="99" class="input-pixel input-calc" placeholder="e" />
+            </div>
+            <div class="calc-campo">
+              <label for="tut-calc-mod">Mod (n)</label>
+              <input id="tut-calc-mod" type="number" min="2" max="999" class="input-pixel input-calc" placeholder="n" />
+            </div>
+          </div>
+          <button type="button" id="btn-tut-calc-mod" class="btn-pixel btn-ouro btn-compacto btn-full">
+            CALCULAR RESTO MODULAR
+          </button>
+          <div class="calc-visor calc-visor-treino">
+            <div id="tut-calc-res" class="calc-res-num">Aguardando valores...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXERCÍCIOS INTERATIVOS PASSO A PASSO -->
+      <div class="grade-tutorial">
+        <!-- TREINO 1: CRIPTOGRAFAR -->
+        <div class="card-tutorial">
+          <div class="tag-passo">TREINO 1 • CRIPTOGRAFAR PARA ENVIAR</div>
+          <h3>Cifre "SOL" para Posto Alfa (e = 3, n = 33)</h3>
+          <p class="texto-card">
+            Preencha cada etapa da fórmula <strong>C = M<sup>e</sup> mod n</strong>:
+          </p>
+
+          <div class="demo-box">
+            <label class="label-treino">Passo A — Converta cada letra na tabela (M):</label>
+            <div class="grade-passos-input">
+              <div class="passo-celula">
+                <span>S =</span>
+                <input id="tut-m-0" type="number" class="input-pixel mini-input-treino" placeholder="?" />
+              </div>
+              <div class="passo-celula">
+                <span>O =</span>
+                <input id="tut-m-1" type="number" class="input-pixel mini-input-treino" placeholder="?" />
+              </div>
+              <div class="passo-celula">
+                <span>L =</span>
+                <input id="tut-m-2" type="number" class="input-pixel mini-input-treino" placeholder="?" />
+              </div>
+            </div>
+
+            <label class="label-treino">Passo B — Calcule M<sup>3</sup> mod 33 para cada letra (C):</label>
+            <div class="grade-passos-input">
+              <div class="passo-celula">
+                <span>C(S) =</span>
+                <input id="tut-c-0" type="number" class="input-pixel mini-input-treino" placeholder="?" />
+              </div>
+              <div class="passo-celula">
+                <span>C(O) =</span>
+                <input id="tut-c-1" type="number" class="input-pixel mini-input-treino" placeholder="?" />
+              </div>
+              <div class="passo-celula">
+                <span>C(L) =</span>
+                <input id="tut-c-2" type="number" class="input-pixel mini-input-treino" placeholder="?" />
+              </div>
+            </div>
+
+            <button id="btn-tut-validar-envio" type="button" class="btn-pixel btn-ouro btn-full">
+              CONFERIR ETAPAS DO TREINO 1
+            </button>
+
+            <div id="tut-feedback-envio" class="dica-box">
+              Converta S, O, L pela tabela acima e calcule cada bloco com e=3, n=33.
+            </div>
+          </div>
+        </div>
+
+        <!-- TREINO 2: DESCRIPTOGRAFAR -->
+        <div class="card-tutorial">
+          <div class="tag-passo tag-passo-azul">TREINO 2 • DESCRIPTOGRAFAR E AUTENTICAR</div>
+          <h3>Decifre "27 29 22" com Alfa (e = 3, n = 33)</h3>
+          <p class="texto-card">
+            Aplique <strong>M = C<sup>e</sup> mod n</strong> em cada bloco recebido e descubra a palavra:
+          </p>
+
+          <div class="demo-box">
+            <label class="label-treino">Passo A — Calcule C<sup>3</sup> mod 33 de cada bloco (M):</label>
+            <div class="grade-passos-input">
+              <div class="passo-celula">
+                <span>27 &rarr;</span>
+                <input id="tut-d-0" type="number" class="input-pixel mini-input-treino" placeholder="?" />
+              </div>
+              <div class="passo-celula">
+                <span>29 &rarr;</span>
+                <input id="tut-d-1" type="number" class="input-pixel mini-input-treino" placeholder="?" />
+              </div>
+              <div class="passo-celula">
+                <span>22 &rarr;</span>
+                <input id="tut-d-2" type="number" class="input-pixel mini-input-treino" placeholder="?" />
+              </div>
+            </div>
+
+            <label class="label-treino">Passo B — Converta os números na tabela e classifique:</label>
+            <div class="linha-acoes">
+              <input id="tut-input-decripto" type="text" class="input-pixel input-mono" placeholder="Palavra (3 letras)" maxlength="5" autocomplete="off" />
+              <select id="tut-select-origem" class="input-pixel">
+                <option value="">-- Origem --</option>
+                <option value="ALIADA">ALIADA</option>
+                <option value="INIMIGA">INIMIGA</option>
+              </select>
+            </div>
+
+            <button id="btn-tut-validar-decripto" type="button" class="btn-pixel btn-azul btn-full">
+              CONFERIR ETAPAS DO TREINO 2
+            </button>
+
+            <div id="tut-feedback-decripto" class="dica-box">
+              Se nenhuma das duas chaves (Alfa ou Bravo) gerar palavra válida em A–Z, a mensagem é <strong>INIMIGA</strong>!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="resumo-turno-box">
+        <strong>Protocolo do Bunker (4 Rodadas):</strong>
+        <span>• Cada rodada exige criptografar uma ordem de saída e auditar uma transmissão recebida.</span>
+        <span>• Fique atento: a dificuldade aumenta a cada turno (palavras maiores, duas palavras e blecaute de energia!).</span>
+      </div>
+
+      <div class="rodape-central rodape-duplo">
+        <button id="btn-tut-voltar-inicio-rodape" class="btn-pixel btn-secundario">
+          &larr; VOLTAR AO INÍCIO
+        </button>
+        <button id="btn-tutorial-continuar" class="btn-pixel btn-verde btn-grande" disabled>
+          COMPLETE OS 2 TREINOS PARA JOGAR &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TELA 3: JOGO PRINCIPAL (4 RODADAS)                        -->
+    <!-- ========================================================= -->
+    <section id="tela-jogo" class="container-jogo oculto">
+      <header class="barra-topo pixel-box">
+        <div class="marca-topo">
+          <div class="emblema-pixel">44</div>
+          <div>
+            <h1 class="titulo-jogo">SINAL FANTASMA</h1>
+            <p class="subtitulo-jogo">BUNKER 44 • CRIPTOGRAFIA ASSIMÉTRICA MANUAL</p>
+          </div>
+        </div>
+
+        <div class="status-topo">
+          <div class="badge-rodada" id="badge-rodada">RODADA 1 / 4</div>
+          <div class="radio-pill">
+            <span class="led led-verde" id="led-sinal"></span>
+            <span id="texto-status-radio">CANAL PRONTO</span>
+          </div>
+          <button type="button" class="btn-pixel btn-secundario btn-compacto btn-musica-toggle">♪ SOM: ON</button>
+          <button id="btn-rever-tutorial" class="btn-pixel btn-secundario btn-compacto">? REGRAS</button>
+          <button id="btn-topo-voltar-inicio" class="btn-pixel btn-vermelho btn-compacto">&larr; INÍCIO</button>
+        </div>
+      </header>
+
+      <div class="viewport-cenario pixel-box">
+        <img
+          src="assets/cenario-bunker.png"
+          alt="Bunker 44 em pixel art com mesa de operações, rádio militar, mapa e papéis"
+          class="img-cenario-jogo sprite-pixel"
+        />
+        <div class="hud-cenario">
+          <span id="overlay-aviso-radio" class="hud-radio-badge">TURNO 1 • FREQ. 4.82 MHz</span>
+          <span id="hud-local-texto" class="hud-local">POSTO DE ESCUTA • SETOR ATLÂNTICO</span>
+        </div>
+      </div>
+
+      <main class="grade-principal">
+        <aside class="coluna-lateral">
+          <section class="painel-chaves pixel-box">
+            <div class="cabecalho-painel">
+              <svg class="sprite-pixel" width="22" height="22" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="2" y="5" width="5" height="6" fill="#d4a348"/>
+                <rect x="3" y="6" width="3" height="4" fill="#232d22"/>
+                <rect x="7" y="7" width="7" height="2" fill="#d4a348"/>
+                <rect x="10" y="9" width="2" height="2" fill="#d4a348"/>
+                <rect x="13" y="9" width="1" height="3" fill="#d4a348"/>
+              </svg>
+              <h2>CHAVES ALIADAS (RSA)</h2>
+            </div>
+
+            <div class="card-chave-posto">
+              <div class="posto-titulo">POSTO ALFA (Londres)</div>
+              <div class="posto-chave">Chave Pública: <strong>(e = 3, n = 33)</strong></div>
+              <div class="posto-nota">Primos internos: p = 3, q = 11</div>
+            </div>
+
+            <div class="card-chave-posto">
+              <div class="posto-titulo">POSTO BRAVO (Normandia)</div>
+              <div class="posto-chave">Chave Pública: <strong>(e = 5, n = 51)</strong></div>
+              <div class="posto-nota">Primos internos: p = 3, q = 17</div>
+            </div>
+
+            <div class="lembrete-inimigo">
+              <strong>Regra de Detecção:</strong> Se nenhuma das duas chaves acima revelar uma palavra legível em A–Z (2..27), a transmissão é <strong>INIMIGA</strong>.
+            </div>
+          </section>
+
+          <section id="painel-calc" class="painel-calc pixel-box">
+            <div class="cabecalho-painel">
+              <svg class="sprite-pixel" width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="2" y="1" width="12" height="14" fill="#525c4c"/>
+                <rect x="4" y="3" width="8" height="3" fill="#1e241b"/>
+                <rect x="5" y="4" width="6" height="1" fill="#8df097"/>
+                <rect x="4" y="8" width="2" height="2" fill="#d4a348"/>
+                <rect x="7" y="8" width="2" height="2" fill="#d4a348"/>
+                <rect x="10" y="8" width="2" height="2" fill="#d4a348"/>
+                <rect x="4" y="11" width="2" height="2" fill="#c7c7c7"/>
+                <rect x="7" y="11" width="2" height="2" fill="#c7c7c7"/>
+                <rect x="10" y="11" width="2" height="2" fill="#c7c7c7"/>
+              </svg>
+              <h2>CALCULADORA MODULAR</h2>
+            </div>
+
+            <div id="aviso-calc-queimada" class="aviso-calc-queimada oculto">
+              &#9889; CIRCUITO QUEIMADO PELO PICO DE ENERGIA! Sem calculadora nesta rodada — faça as contas na mão.
+            </div>
+
+            <p class="calc-formula">Informe <strong>Base</strong>, <strong>e</strong> e <strong>n</strong> do posto correspondente:</p>
+
+            <div class="calc-inputs">
+              <div class="calc-campo">
+                <label for="calc-base">Base</label>
+                <input id="calc-base" type="number" min="0" max="999" class="input-pixel input-calc" placeholder="M/C" />
+              </div>
+              <div class="calc-campo">
+                <label for="calc-exp">Exp (e)</label>
+                <input id="calc-exp" type="number" min="1" max="99" class="input-pixel input-calc" placeholder="e" />
+              </div>
+              <div class="calc-campo">
+                <label for="calc-mod">Mod (n)</label>
+                <input id="calc-mod" type="number" min="2" max="999" class="input-pixel input-calc" placeholder="n" />
+              </div>
+            </div>
+
+            <button type="button" id="btn-calcular-mod" class="btn-pixel btn-ouro btn-full">
+              CALCULAR BASE^e MOD n
+            </button>
+
+            <div class="calc-visor" aria-live="polite">
+              <div id="calc-res-num" class="calc-res-num">Aguardando valores...</div>
+              <div id="calc-res-letra" class="calc-res-letra">Converta o número manualmente na tabela abaixo.</div>
+            </div>
+          </section>
+
+          <section class="painel-alfabeto pixel-box">
+            <div class="cabecalho-painel">
+              <svg class="sprite-pixel" width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="2" y="2" width="12" height="12" fill="#e8dcc0"/>
+                <rect x="4" y="4" width="3" height="2" fill="#3a2f22"/>
+                <rect x="9" y="4" width="3" height="2" fill="#3a2f22"/>
+                <rect x="4" y="8" width="8" height="1" fill="#6b5c47"/>
+                <rect x="4" y="10" width="8" height="1" fill="#6b5c47"/>
+              </svg>
+              <h2>TABELA ALFABÉTICA (A=2..Z=27)</h2>
+            </div>
+            <div id="grade-alfabeto" class="grade-alfabeto"></div>
+          </section>
+
+          <section class="painel-log pixel-box">
+            <div class="cabecalho-painel">
+              <svg class="sprite-pixel" width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="11" y="1" width="1" height="5" fill="#c7c7c7"/>
+                <rect x="2" y="5" width="12" height="9" fill="#525c4c"/>
+                <rect x="3" y="6" width="6" height="4" fill="#1e241b"/>
+                <rect x="4" y="7" width="4" height="2" fill="#8df097"/>
+                <rect x="10" y="7" width="3" height="2" fill="#2b2b2b"/>
+                <rect x="10" y="10" width="3" height="2" fill="#d4a348"/>
+              </svg>
+              <h2>REGISTRO DO RÁDIO</h2>
+            </div>
+            <ul id="log-rsa" class="lista-log"></ul>
+          </section>
+        </aside>
+
+        <section class="area-trabalho">
+          <nav class="barra-abas" aria-label="Abas do Bunker">
+            <button id="tab-mesa" class="aba-btn aba-ativa">
+              MESA DE OPERAÇÃO
+            </button>
+            <button id="tab-mensagem" class="aba-btn">
+              MENSAGEM
+              <span id="badge-nova-msg" class="badge-nova oculto">NOVA</span>
+            </button>
+          </nav>
+
+          <div id="view-mesa" class="painel-mesa pixel-box">
+            <div class="cabecalho-rodada">
+              <div class="topo-cabecalho-rodada">
+                <span id="badge-etapa" class="tag-etapa">ETAPA 1 DE 2 • CRIPTOGRAFAR MANUALMENTE</span>
+                <button id="btn-mesa-voltar-inicio" class="btn-pixel btn-secundario btn-compacto">
+                  &larr; VOLTAR AO INÍCIO
+                </button>
+              </div>
+              <h2 id="titulo-rodada">RODADA 1</h2>
+              <p id="contexto-rodada"></p>
+            </div>
+
+            <div id="bloco-envio" class="folha-papel">
+              <div class="topo-folha">
+                <span class="carimbo-folha carimbo-vermelho">SAÍDA • CRIPTOGRAFIA MANUAL</span>
+                <button id="btn-abrir-aba-msg-envio" class="btn-link-aba">Ver na aba Mensagem &nearr;</button>
+              </div>
+
+              <div class="meta-linha">
+                <span><strong>DESTINATÁRIO:</strong> <span id="envio-destinatario"></span></span>
+                <span><strong>FÓRMULA:</strong> C = M<sup>e</sup> mod n</span>
+              </div>
+
+              <div class="campo-folha">
+                <label>MENSAGEM NA FOLHA (TEXTO CLARO):</label>
+                <div id="envio-texto-claro" class="texto-maquina"></div>
+                <p id="envio-significado" class="nota-significado"></p>
+              </div>
+
+              <div class="controles-bloco">
+                <label for="select-chave-envio"><strong>1. Selecione a Chave Pública RSA do destinatário:</strong></label>
+                <select id="select-chave-envio" class="input-pixel">
+                  <option value="">-- Selecione o tipo de criptografia (Chave Pública) --</option>
+                  <option value="ALFA">RSA — Chave Pública Posto Alfa (e = 3, n = 33)</option>
+                  <option value="BRAVO">RSA — Chave Pública Posto Bravo (e = 5, n = 51)</option>
+                </select>
+              </div>
+
+              <div class="controles-bloco">
+                <label for="input-envio-cifrado"><strong>2. Digite os blocos criptografados (separados por espaço):</strong></label>
+                <input
+                  id="input-envio-cifrado"
+                  type="text"
+                  class="input-pixel input-mono input-mono-grande"
+                  placeholder="Ex: 07 58 40"
+                  autocomplete="off"
+                />
+                <p id="dica-formato-envio" class="dica-formato">
+                  Converta cada letra na tabela (A=2..Z=27), aplique C = M<sup>e</sup> mod n com a chave do destinatário e digite os blocos separados por espaço.
+                </p>
+              </div>
+
+              <div id="envio-feedback" class="dica-box"></div>
+
+              <div class="rodape-direita">
+                <button id="btn-enviar-radio" class="btn-pixel btn-verde">
+                  3. ENVIAR PELO RÁDIO &rarr;
+                </button>
+              </div>
+
+              <p class="aviso-risco">
+                Atenção: o rádio transmitirá exatamente o código e a chave escolhidos. Enviar com chave ou cálculo errado compromete o posto destinatário!
+              </p>
+            </div>
+
+            <div id="bloco-recepcao" class="folha-papel folha-entrada oculto">
+              <div class="topo-folha">
+                <span class="carimbo-folha carimbo-azul">ENTRADA • DESCRIPTOGRAFIA MANUAL</span>
+                <button id="btn-abrir-aba-msg-recepcao" class="btn-link-aba">Ver na aba Mensagem &nearr;</button>
+              </div>
+
+              <div class="meta-linha">
+                <span><strong>ORIGEM:</strong> Sinal de Rádio Recebido</span>
+                <span><strong>FÓRMULA:</strong> M = C<sup>e</sup> mod n</span>
+              </div>
+
+              <div class="campo-folha">
+                <label>BLOCOS CRIPTOGRAFADOS RECEBIDOS:</label>
+                <div id="recepcao-blocos" class="caixa-codigo codigo-grande"></div>
+              </div>
+
+              <div class="controles-bloco">
+                <label for="input-recepcao-texto"><strong>1. Digite a mensagem descriptografada em letras (ou deixe em branco se for inimiga):</strong></label>
+                <input
+                  id="input-recepcao-texto"
+                  type="text"
+                  class="input-pixel input-mono input-mono-grande"
+                  placeholder="Ex: MAL (ou vazio se nenhuma chave decifrar)"
+                  autocomplete="off"
+                />
+                <p class="dica-formato">
+                  Teste os blocos com <strong>Alfa (e=3, n=33)</strong> e <strong>Bravo (e=5, n=51)</strong> e converta cada número na tabela A–Z.
+                  Se nenhuma chave gerar palavra legível, selecione <strong>INIMIGA</strong> abaixo.
+                </p>
+              </div>
+
+              <div class="controles-bloco">
+                <label><strong>2. Classifique a origem desta transmissão:</strong></label>
+                <div class="seletor-origem">
+                  <label class="card-origem" id="label-origem-aliada">
+                    <input type="radio" name="origem-recepcao" value="ALIADA" />
+                    <span class="origem-titulo">MENSAGEM ALIADA</span>
+                    <span class="origem-desc">Uma das chaves públicas revelou palavra legível.</span>
+                  </label>
+                  <label class="card-origem" id="label-origem-inimiga">
+                    <input type="radio" name="origem-recepcao" value="INIMIGA" />
+                    <span class="origem-titulo">MENSAGEM INIMIGA</span>
+                    <span class="origem-desc">Nenhuma chave aliada decifrou (reportar ameaça).</span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="recepcao-feedback" class="dica-box"></div>
+
+              <div class="rodape-direita">
+                <button id="btn-confirmar-analise" class="btn-pixel btn-ouro">
+                  3. CONFIRMAR ANÁLISE &rarr;
+                </button>
+              </div>
+
+              <p class="aviso-risco">
+                Atenção: reportar uma mensagem aliada expulsa seu personagem da Inteligência. Deixar passar uma mensagem inimiga também causa derrota.
+              </p>
+            </div>
+          </div>
+
+          <div id="view-mensagem" class="painel-mesa pixel-box oculto">
+            <div class="topo-aba-mensagem">
+              <div>
+                <span class="tag-etapa">ARQUIVO DE MENSAGENS DO TURNO</span>
+                <h2>VISUALIZADOR DE MENSAGEM</h2>
+              </div>
+              <div class="acoes-aba-msg">
+                <button id="btn-voltar-mesa" class="btn-pixel btn-ouro">&larr; VOLTAR PARA A MESA</button>
+                <button id="btn-msg-voltar-inicio" class="btn-pixel btn-secundario">&larr; INÍCIO</button>
+              </div>
+            </div>
+
+            <div class="folha-papel">
+              <div id="aba-msg-carimbo" class="carimbo-folha carimbo-vermelho"></div>
+              <h3 id="aba-msg-titulo" class="titulo-folha-aba"></h3>
+              <div id="aba-msg-meta" class="meta-aba"></div>
+              <div id="aba-msg-conteudo" class="texto-maquina"></div>
+              <p id="aba-msg-nota" class="dica-box"></p>
+            </div>
+
+            <div class="bloco-historico">
+              <h3>MENSAGENS DESTA PARTIDA (CLIQUE PARA REABRIR):</h3>
+              <ul id="lista-historico-msg" class="lista-historico"></ul>
+            </div>
+          </div>
+        </section>
+      </main>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TELA 4: TELA DE FINAL DO JOGO (VÍDEO FINAL BOM + NARRAÇÃO)-->
+    <!-- ========================================================= -->
+    <section id="tela-final" class="tela-central pixel-box oculto">
+      <div class="barra-topo-interna">
+        <span id="final-faixa" class="faixa-classificacao faixa-inline">RELATÓRIO FINAL DO TURNO • BUNKER 44</span>
+        <div class="controles-musica">
+          <button id="btn-final-ouvir-novamente" type="button" class="btn-pixel btn-ouro btn-compacto">&#128266; OUVIR NARRAÇÃO</button>
+          <button type="button" class="btn-pixel btn-secundario btn-compacto btn-musica-toggle">♪ SOM: ON</button>
+        </div>
+      </div>
+
+      <div id="final-carimbo-topo" class="carimbo-final"></div>
+      <h1 id="final-titulo" class="logo-principal titulo-final-ajustado"></h1>
+      <p id="final-subtitulo" class="subtitulo-logo"></p>
+
+      <div id="final-palco" class="palco-final-visual">
+        <video
+          id="final-video"
+          src="assets/video-vitoria.mp4"
+          class="img-cenario img-final-video oculto"
+          muted
+          playsinline
+          loop
+          preload="auto"
+        ></video>
+        <img
+          id="final-img"
+          src="assets/final-vitoria.jpg"
+          alt="Desfecho do turno no Bunker 44 em pixel art"
+          class="img-cenario img-final-animada sprite-pixel"
+        />
+
+        <div class="final-hud-inferior">
+          <span id="final-hud-status" class="hud-radio-badge">TRANSMISSÃO ENCERRADA</span>
+        </div>
+      </div>
+
+      <div id="final-legenda-box" class="caixa-legenda-final">
+        <p id="final-legenda-texto"></p>
+      </div>
+
+      <div id="final-epilogo" class="caixa-historia"></div>
+
+      <div id="final-autopsia" class="autopsia-box"></div>
+
+      <div class="rodape-central rodape-duplo">
+        <button id="btn-final-inicio" class="btn-pixel btn-secundario">
+          &larr; VOLTAR AO INÍCIO
+        </button>
+        <button id="btn-final-jogar-novamente" class="btn-pixel btn-ouro btn-grande">
+          JOGAR NOVAMENTE &rarr;
+        </button>
+      </div>
+
+      <audio id="audio-final" preload="auto"></audio>
+    </section>
+
+  </div>
+
+  <!-- MODAL DE CONFIRMAÇÃO DE RESPOSTA -->
+  <div id="modal-confirmar-resposta" class="modal-overlay modal-overlay-confirm oculto">
+    <div class="modal-box pixel-box">
+      <div class="carimbo-modal carimbo-vitoria">VERIFICAÇÃO DE PROTOCOLO</div>
+      <h2 id="confirm-resp-titulo">TEM CERTEZA DA SUA RESPOSTA?</h2>
+      <p id="confirm-resp-texto" class="modal-texto">
+        Confira os dados abaixo antes de confirmar. Após o envio, não será possível desfazer.
+      </p>
+      <div id="confirm-resp-resumo" class="modal-detalhe"></div>
+      <div class="rodape-decisao">
+        <button id="btn-confirm-resp-revisar" class="btn-pixel btn-secundario">REVISAR RESPOSTA</button>
+        <button id="btn-confirm-resp-sim" class="btn-pixel btn-verde">SIM, TENHO CERTEZA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POP-UP DE CHEGADA DE MENSAGEM -->
+  <div id="popup-msg-overlay" class="modal-overlay oculto">
+    <div class="modal-box modal-folha pixel-box">
+      <div id="popup-msg-carimbo" class="carimbo-folha"></div>
+      <h2 id="popup-msg-titulo"></h2>
+      <p id="popup-msg-meta" class="meta-popup"></p>
+      <div id="popup-msg-corpo" class="texto-maquina"></div>
+      <p class="nota-salvo-aba">Esta mensagem foi guardada na aba <strong>MENSAGEM</strong> para consulta a qualquer momento.</p>
+      <button id="popup-msg-btn-ok" class="btn-pixel btn-ouro">
+        IR PARA A MESA DE OPERAÇÃO
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMAÇÃO PARA VOLTAR AO INÍCIO -->
+  <div id="modal-confirmar-inicio" class="modal-overlay modal-overlay-confirm oculto">
+    <div class="modal-box pixel-box">
+      <div class="carimbo-modal carimbo-erro">ATENÇÃO • ABANDONAR TURNO?</div>
+      <h2>VOLTAR PARA A TELA INICIAL</h2>
+      <p class="modal-texto">
+        Se você voltar para o início agora, <strong>todo o progresso desta partida será perdido</strong> e o Bunker 44 será reiniciado na Rodada 1.
+      </p>
+      <div class="rodape-decisao">
+        <button id="btn-cancelar-inicio" class="btn-pixel btn-secundario">CONTINUAR JOGANDO</button>
+        <button id="btn-confirmar-volta-inicio" class="btn-pixel btn-vermelho">SIM, VOLTAR AO INÍCIO</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE AVANÇO ENTRE RODADAS -->
+  <div id="modal-resultado" class="modal-overlay modal-overlay-resultado oculto">
+    <div class="modal-box pixel-box">
+      <div id="res-carimbo" class="carimbo-modal"></div>
+      <h2 id="res-titulo"></h2>
+      <p id="res-mensagem" class="modal-texto"></p>
+      <div id="res-detalhe" class="modal-detalhe"></div>
+      <div class="rodape-decisao">
+        <button id="res-btn-inicio" class="btn-pixel btn-secundario">&larr; VOLTAR AO INÍCIO</button>
+        <button id="res-btn-acao" class="btn-pixel btn-ouro"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL RÁPIDO DE REGRAS -->
+  <div id="modal-regras" class="modal-overlay modal-overlay-confirm oculto">
+    <div class="modal-box modal-regras-box pixel-box">
+      <h2>REGRAS DO BUNKER 44 — RSA MANUAL</h2>
+      <ul class="lista-regras-modal">
+        <li><strong>Tabela Alfabética:</strong> A = 2, B = 3, C = 4 ... até Z = 27.</li>
+        <li><strong>Para Enviar (Etapa 1):</strong> Escolha a Chave Pública do destinatário, calcule <code>C = M<sup>e</sup> mod n</code> para cada letra (ignorando espaços se houver duas palavras) e digite os blocos separados por espaço.</li>
+        <li><strong>Para Descriptografar (Etapa 2):</strong> Calcule <code>M = C<sup>e</sup> mod n</code> com as chaves de <strong>Alfa (3, 33)</strong> e <strong>Bravo (5, 51)</strong>.</li>
+        <li><strong>Aliada vs. Inimiga:</strong> Se uma das duas chaves gerar uma palavra legível, digite a palavra em letras e marque <strong>ALIADA</strong>. Se nenhuma das duas funcionar, marque <strong>INIMIGA</strong>.</li>
+      </ul>
+      <div class="rodape-decisao">
+        <button id="btn-regras-voltar-inicio" class="btn-pixel btn-secundario">&larr; VOLTAR AO INÍCIO</button>
+        <button id="btn-fechar-regras" class="btn-pixel btn-verde">VOLTAR AO JOGO</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="crypto.js"></script>
+  <script src="audio.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
